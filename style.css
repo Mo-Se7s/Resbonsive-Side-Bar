@@ -1,0 +1,286 @@
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap");
+
+/* Start Gllobal Specfictaion */
+:root {
+  --base-clr: #11121a;
+  --line-clr: #42434a;
+  --hvr-clr: #222533;
+  --txt-clr: #e6e6ef;
+  --snd-txt-clr: #b0b3c1;
+  --accent-clr: #5e63ff;
+}
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+.container {
+  border: 1px solid var(--line-clr);
+  margin-bottom: 20px;
+  padding: min(3em, 15%);
+  border-radius: 1em;
+  -webkit-border-radius: 1em;
+  -moz-border-radius: 1em;
+  -ms-border-radius: 1em;
+  -o-border-radius: 1em;
+  p {
+    margin-top: 1em;
+  }
+}
+ul {
+  list-style: none;
+}
+a {
+  text-decoration: none;
+}
+html {
+  font-family: "Open Sans", sans-serif;
+  line-height: 1.5rem;
+}
+/* End Gllobal Specfictaion */
+
+body {
+  min-height: 100vh; /*i used min-height to make the body height is the actual height for all elements if i make it height the sidebar will scroll*/
+  min-height: 100dvh;
+  color: var(--txt-clr);
+  background: var(--base-clr);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: 1fr auto;
+}
+
+/* Start aside */
+#side-bar {
+  background-color: var(--base-clr);
+  min-height: 100vh;
+  /*i use the min-height to make the sidebar height cover the page*/
+  min-height: 100dvh;
+  /* height: auto; */
+  width: 250px;
+  overflow-x: hidden;
+  padding: 5px 1em;
+  border-right: 1px solid var(--line-clr);
+  position: sticky;
+  top: 0;
+  align-self: start;
+  transition: all 0.4s linear;
+  -webkit-transition: all 0.4s linear;
+  -moz-transition: all 0.4s linear;
+  -ms-transition: all 0.4s linear;
+  -o-transition: all 0.4s linear;
+  white-space: nowrap;
+}
+#side-bar.close {
+  width: 60px;
+  padding: 5px;
+}
+#toggle-btn {
+  margin-left: auto;
+  border: none;
+  background: none;
+  padding: 1em;
+  cursor: pointer;
+  border-radius: 0.5em;
+  -webkit-border-radius: 0.5em;
+  -moz-border-radius: 0.5em;
+  -ms-border-radius: 0.5em;
+  -o-border-radius: 0.5em;
+}
+#toggle-btn svg {
+  transition: transform 0.3s ease;
+  -webkit-transition: transform 0.3s ease;
+  -moz-transition: transform 0.3s ease;
+  -ms-transition: transform 0.3s ease;
+  -o-transition: transform 0.3s ease;
+}
+#toggle-btn:hover {
+  background-color: var(--hvr-clr);
+}
+#side-bar > ul > li:first-child {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+  .logo {
+    font-weight: 600;
+  }
+}
+
+#side-bar ul li.active a {
+  color: var(--accent-clr);
+
+  svg {
+    fill: var(--accent-clr);
+  }
+}
+
+#side-bar a,
+#side-bar .logo,
+#side-bar .dropdown-btn {
+  padding: 0.85em;
+  border-radius: 0.5em;
+  color: var(--txt-clr);
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  -webkit-border-radius: 0.5em;
+  -moz-border-radius: 0.5em;
+  -ms-border-radius: 0.5em;
+  -o-border-radius: 0.5em;
+  transition: background-color 0.4s ease-in-out;
+  -webkit-transition: background-color 0.4s ease-in-out;
+  -moz-transition: background-color 0.4s ease-in-out;
+  -ms-transition: background-color 0.4s ease-in-out;
+  -o-transition: background-color 0.4s ease-in-out;
+}
+.dropdown-btn {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  svg:last-child {
+    margin-left: auto;
+    transition: transform 0.3s ease;
+    -webkit-transition: transform 0.3s ease;
+    -moz-transition: transform 0.3s ease;
+    -ms-transition: transform 0.3s ease;
+    -o-transition: transform 0.3s ease;
+  }
+}
+#side-bar a:hover,
+#side-bar .dropdown-btn:hover {
+  background-color: var(--hvr-clr);
+}
+
+#side-bar svg {
+  flex-shrink: 0;
+  fill: var(--txt-clr);
+}
+
+.rotate svg:last-child {
+  transform: rotate(-90deg);
+  -webkit-transform: rotate(-90deg);
+  -moz-transform: rotate(-90deg);
+  -ms-transform: rotate(-90deg);
+  -o-transform: rotate(-90deg);
+}
+
+#side-bar .sub-menu {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: all 0.4s ease-in-out;
+  -webkit-transition: all 0.4s ease-in-out;
+  -moz-transition: all 0.4s ease-in-out;
+  -ms-transition: all 0.4s ease-in-out;
+  -o-transition: all 0.4s ease-in-out;
+  .wrapper {
+    overflow: hidden;
+  }
+  a {
+    padding-left: 2em;
+  }
+}
+#side-bar .sub-menu.show {
+  grid-template-rows: 1fr;
+}
+/* End aside */
+main {
+  padding: min(30px, 7%);
+}
+
+main p {
+  color: var(--snd-txt-clr);
+  margin-top: 5px;
+  margin-bottom: 15px;
+}
+.footer {
+  grid-column: 1 / 3;
+  z-index: 999;
+  background: #222;
+  color: #fff;
+  text-align: center;
+  padding: 1em;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+/* Start Media Quries */
+@media (max-width: 768px) {
+  body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  #side-bar {
+    grid-row: 2 / 3;
+    bottom: 0;
+    width: 100%;
+    min-height: fit-content;
+    overflow-x: auto;
+    border-top: 1px solid var(--line-clr);
+    padding: 0;
+    > ul {
+      display: flex;
+      justify-content: space-evenly;
+      > li {
+        width: 60px;
+        height: 60px;
+      }
+      .sub-menu {
+        position: fixed;
+        bottom: 60px;
+        left: 0;
+        background-color: var(--base-clr);
+        width: 100%;
+        > .wrapper {
+          overflow-x: auto;
+          display: flex;
+
+          a {
+            padding: 1em 1.2em;
+            border-radius: 0;
+            -webkit-border-radius: 0;
+            -moz-border-radius: 0;
+            -ms-border-radius: 0;
+            -o-border-radius: 0;
+          }
+        }
+      }
+    }
+    .dropdown-btn,
+    ul li a,
+    li {
+      padding: 0;
+      flex-grow: 1;
+      justify-content: center;
+      height: 100%;
+      width: 100%;
+    }
+  }
+  #side-bar > ul > li:first-child,
+  ul li span,
+  .dropdown-btn svg:last-child {
+    display: none;
+
+    main {
+      padding: 1em 1em 0px 1em;
+    }
+    .container {
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      padding: 1em 0;
+      text-align: center;
+      border-radius: 0.5em;
+      -webkit-border-radius: 0.5em;
+      -moz-border-radius: 0.5em;
+      -ms-border-radius: 0.5em;
+      -o-border-radius: 0.5em;
+    }
+    p {
+      text-align: left;
+    }
+  }
+}
+
+/* End Media Quries */
